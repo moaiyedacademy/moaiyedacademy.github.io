@@ -85,6 +85,7 @@ nav a:hover{background:#ffffff14;color:#fff}
 .card svg{width:56px;height:56px}
 .card h3{font-size:20px;font-weight:900}
 .card p{color:var(--mute);font-size:15px;flex:1}
+.services .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
 .card ul{margin:0;padding-inline-start:18px;color:var(--mute);font-size:15px}
 
 /* honors */
@@ -327,7 +328,7 @@ footer a{color:var(--gold);text-decoration:none}
           <select id="grade"><option>نهم</option><option>دهم</option><option>یازدهم</option><option selected>دوازدهم</option><option>فارغ‌التحصیل</option></select>
         </label>
         <label>نوع مشاوره
-          <select id="kind"><option>مشاوره کنکور</option><option>انتخاب رشته</option><option>برنامه‌ریزی درسی</option><option>امتحانات نهایی</option></select>
+          <select id="kind"><option>مشاوره و برنامه‌ریزی درسی</option><option>انتخاب رشته</option></select>
         </label>
       </div>
       <label>توضیح کوتاه (اختیاری)<textarea id="msg" placeholder="مثلاً: رشته تجربی، هدفم پزشکی است"></textarea></label>
@@ -380,12 +381,10 @@ footer a{color:var(--gold);text-decoration:none}
 
   const icon = (c,p) => `<svg viewBox="0 0 52 52"><rect width="52" height="52" rx="15" fill="${c}"/>${p}</svg>`;
   const services = [
-    {c:'#ff7b5c',t:'مشاوره کنکور', d:'برنامه مطالعه تا روز کنکور، تحلیل آزمون‌های آزمایشی و تنظیم زمان هر درس.', l:['جلسات هفتگی حضوری و آنلاین','آزمون درس‌به‌درس و جامع','تحلیل کارنامه و نقاط ضعف','رفع اشکال تمام دروس'],
-     i:'<path d="M14 36 L26 14 L38 36 Z" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/><circle cx="26" cy="30" r="3" fill="#fff"/>'},
+    {c:'#ff7b5c',t:'مشاوره و برنامه‌ریزی درسی', d:'مشاوره و برنامه‌ریزی تحصیلی از پایه نهم تا کنکور؛ برنامه شخصی، پیگیری روزانه و آمادگی برای امتحانات نهایی و کنکور.', l:['برنامه شخصی متناسب با سطح تو','جلسات هفتگی حضوری و آنلاین','بررسی روزانه گزارش کار','آزمون درس‌به‌درس و جامع و تحلیل کارنامه','رفع اشکال تمام دروس','جلسات انگیزشی و مدیریت استرس'],
+     i:'<rect x="13" y="15" width="26" height="24" rx="3" fill="#fff"/><rect x="13" y="15" width="26" height="7" fill="#17395c" opacity=".4"/><g fill="#17395c"><rect x="17" y="26" width="5" height="4"/><rect x="24" y="26" width="5" height="4"/><rect x="31" y="26" width="5" height="4"/><rect x="17" y="32" width="5" height="4"/></g>'},
     {c:'#22c3b0',t:'انتخاب رشته', d:'انتخاب رشته تخصصی، علمی و دقیق با بررسی همه رشته‌ها و دانشگاه‌ها.', l:['بررسی همه رشته‌ها و دانشگاه‌ها','متناسب با شخصیت و استعداد','لیست اولویت دقیق'],
      i:'<path d="M12 22 L26 15 L40 22 L26 29 Z" fill="#fff"/><path d="M18 25 V33 Q26 38 34 33 V25" fill="none" stroke="#fff" stroke-width="3"/>'},
-    {c:'#4aa8ff',t:'برنامه‌ریزی درسی', d:'برنامه روزانه و هفتگی برای مدرسه و امتحانات نهایی، با پیگیری منظم.', l:['بررسی روزانه گزارش کار','امتحانات نهایی','جلسات انگیزشی و مدیریت استرس'],
-     i:'<rect x="13" y="15" width="26" height="24" rx="3" fill="#fff"/><rect x="13" y="15" width="26" height="7" fill="#17395c" opacity=".4"/><g fill="#17395c"><rect x="17" y="26" width="5" height="4"/><rect x="24" y="26" width="5" height="4"/><rect x="31" y="26" width="5" height="4"/><rect x="17" y="32" width="5" height="4"/></g>'}
   ];
   document.getElementById('svc').innerHTML = services.map(s =>
     `<div class="card" style="--c:${s.c}">${icon(s.c,s.i)}<h3>${s.t}</h3><p>${s.d}</p><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn gold small" href="#book" data-kind="${s.t}">رزرو این مشاوره</a></div>`).join('');
