@@ -443,10 +443,10 @@ footer a{color:var(--gold);text-decoration:none}
   });
 
   const tips = [
-    {t:'۷ قانون طلایی برای امتحانات دی', s:'از کجا شروع کنی؟', k:'post', c:'#17395c'},
-    {t:'شب امتحان فقط همین ۴ کار را بکن', s:'ریلز کوتاه', k:'play', c:'#ff7b5c'},
-    {t:'پادکست: چطور برای امتحانات دی درس بخوانیم', s:'پادکست مؤید', k:'mic', c:'#22c3b0'},
-    {t:'روش مطالعه درس‌های حفظی', s:'به‌زودی', k:'post', c:'#4aa8ff'}
+    {t:'۷ قانون طلایی برای امتحانات دی', s:'پست اینستاگرام', k:'post', c:'#17395c', u:'https://instagram.com/moaiyed_academy'},
+    {t:'شب امتحان فقط همین ۴ کار را بکن', s:'ریلز اینستاگرام', k:'play', c:'#ff7b5c', u:'https://instagram.com/moaiyed_academy'},
+    {t:'پادکست: چطور برای امتحانات دی درس بخوانیم', s:'کانال تلگرام', k:'mic', c:'#22c3b0', u:'https://t.me/moaiyed_academy'},
+    {t:'روش مطالعه درس‌های حفظی', s:'به‌زودی', k:'post', c:'#4aa8ff', u:'https://t.me/moaiyed_academy'}
   ];
   const tipIc = {
     post:'<svg viewBox="0 0 28 28" width="28"><rect x="5" y="4" width="18" height="20" rx="2" fill="#fff"/><g stroke="#17395c" stroke-width="2"><path d="M9 10h10M9 14h10M9 18h6"/></g></svg>',
@@ -454,7 +454,7 @@ footer a{color:var(--gold);text-decoration:none}
     mic:'<svg viewBox="0 0 28 28" width="28"><rect x="10" y="4" width="8" height="13" rx="4" fill="#fff"/><path d="M7 14a7 7 0 0 0 14 0M14 21v4" stroke="#fff" stroke-width="2" fill="none"/></svg>'
   };
   document.getElementById('tipList').innerHTML = tips.map(x =>
-    `<a class="tip" href="https://t.me/moaiyed_academy"><span class="ic" style="--c:${x.c}">${tipIc[x.k]}</span><span><b>${x.t}</b><span>${x.s}</span></span></a>`).join('');
+    `<a class="tip" href="${x.u}"><span class="ic" style="--c:${x.c}">${tipIc[x.k]}</span><span><b>${x.t}</b><span>${x.s}</span></span></a>`).join('');
 
   const $ = id => document.getElementById(id);
   const text = () => [
