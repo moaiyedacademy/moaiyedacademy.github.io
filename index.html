@@ -414,7 +414,7 @@ footer a{color:var(--gold);text-decoration:none}
     ['plan','برنامه هفتگی','برنامه‌ات را مستقیم از مشاور بگیر','#f2bf3a'],
     ['chat','همیشه در ارتباط','مشاور پیشرفتت را می‌بیند و پیگیر است','#17395c']
   ];
-  document.getElementById('feat').innerHTML = feat.map(([k,t,d,c]) => `<li><i style="--c:${c}">${ic[k]}</i><div><b>${t}</b><span>${d}</span></div></li>`).join('');
+  const featEl=document.getElementById('feat'); if(featEl) featEl.innerHTML = feat.map(([k,t,d,c]) => `<li><i style="--c:${c}">${ic[k]}</i><div><b>${t}</b><span>${d}</span></div></li>`).join('');
 
   const icon = (c,p) => `<svg viewBox="0 0 52 52"><rect width="52" height="52" rx="15" fill="${c}"/>${p}</svg>`;
   const services = [
