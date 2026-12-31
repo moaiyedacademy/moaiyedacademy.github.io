@@ -154,7 +154,7 @@ nav.main a.cur::after{content:"";position:absolute;bottom:0;right:12px;left:12px
 
 /* library */
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:26px}
-.chips button{min-height:42px;padding:6px 16px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;font-weight:700;font-size:14px;transition:all .25s}
+.chips button{min-height:42px;padding:6px 16px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;font-weight:700;font-size:14px;transition:background-color .25s,color .25s,border-color .25s}
 .chips button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
 .lib{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 @media(max-width:900px){.lib{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -230,7 +230,7 @@ blockquote{margin:0;border-inline-start:4px solid var(--gold);background:var(--c
 .shot:hover,.shot:focus-visible{transform:translateY(-3px);outline:2px solid var(--gold)}
 .shot img{width:100%;height:190px;object-fit:cover;object-position:top center;border-radius:10px;display:block}
 .shot small{font-size:12px;color:var(--navy);font-weight:700;line-height:1.6;text-align:center}
-.lb{position:fixed;inset:0;background:#0B2036E6;display:none;place-items:center;z-index:200;padding:20px}
+.lb{position:fixed;inset:0;overscroll-behavior:contain;background:#0B2036E6;display:none;place-items:center;z-index:200;padding:20px}
 .lb.open{display:grid}.lb img{max-width:min(94vw,520px);max-height:90vh;border-radius:16px}
 .lb button{position:absolute;top:16px;left:16px;background:var(--gold);border:0;border-radius:50%;width:44px;height:44px;font-size:22px;font-weight:900;color:var(--navy);cursor:pointer}
 .aud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:-12px 0 30px}
@@ -239,6 +239,12 @@ blockquote{margin:0;border-inline-start:4px solid var(--gold);background:var(--c
 .aud b{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:900;color:var(--gold)}
 .aud b svg{width:22px;height:22px;flex:none}
 .aud span{font-size:14px;color:#E6ECF3;line-height:1.8}
+.skip{position:absolute;top:-60px;right:12px;z-index:300;background:var(--gold);color:var(--navy);font-weight:800;padding:10px 16px;border-radius:10px}
+.skip:focus{top:12px}
+h1,h2,h3{text-wrap:balance}
+a,button,select,label{touch-action:manipulation}
+footer a,.qsend{display:inline-block;padding-block:8px}
+.demo{position:absolute;top:-12px;left:18px;z-index:2;background:var(--gold);color:var(--navy);font-size:12px;font-weight:900;border-radius:8px;padding:3px 10px;box-shadow:0 6px 14px #0004}
 /* final cta */
 .final{padding-block:clamp(40px,6vw,72px)}
 .fcard{position:relative;overflow:hidden;background:radial-gradient(80% 140% at 85% 0%,#1F4C78,var(--navy) 55%,var(--navy2));border-radius:28px;color:#fff;padding:clamp(24px,5vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
@@ -256,7 +262,7 @@ form{position:relative;z-index:1;background:#fff;color:var(--ink);border-radius:
 form h3{font-size:19px;font-weight:900;color:var(--navy)}
 label{display:grid;gap:6px;font-size:14px;font-weight:700;color:var(--navy)}
 input,select,textarea{font:inherit;font-size:16px;min-height:50px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--cream);color:var(--ink);width:100%;transition:border-color .2s}
-input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 3px #E7B93F55}
 textarea{min-height:84px;resize:vertical}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 @media(max-width:480px){.row{grid-template-columns:minmax(0,1fr)}}
@@ -277,7 +283,7 @@ footer .brand{margin-bottom:14px;color:#fff}
 .copy{border-top:1px solid #ffffff14;margin-top:40px;padding-block:18px;font-size:13px;text-align:center}
 
 /* service sheet */
-.sheet{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:16px;background:#0B2036b3;backdrop-filter:blur(4px)}
+.sheet{position:fixed;inset:0;z-index:50;overscroll-behavior:contain;display:none;place-items:center;padding:16px;background:#0B2036b3;backdrop-filter:blur(4px)}
 .sheet.open{display:grid;animation:fade .25s}
 .sbox{position:relative;background:#fff;border-radius:24px;max-width:560px;width:100%;max-height:88vh;overflow:auto;padding:clamp(20px,4vw,32px);animation:up .35s cubic-bezier(.2,.8,.2,1)}
 .sbox .ic{width:60px;height:60px;border-radius:18px;background:var(--navy);color:var(--gold);margin-bottom:12px}
@@ -309,6 +315,7 @@ footer .brand{margin-bottom:14px;color:#fff}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">رفتن به محتوای اصلی</a>
 <header>
   <div class="wrap hbar">
     <a class="brand" href="#top"><img src="logo.png" alt="لوگوی آکادمی مؤید" width="44" height="44"><span><b>آکادمی مؤید</b><small>مشاوره تحصیلی با نگاه مهندسی</small></span></a>
@@ -326,7 +333,7 @@ footer .brand{margin-bottom:14px;color:#fff}
   </div>
 </header>
 
-<main>
+<main id="main">
 <section class="hero" id="top">
   <div class="wrap hgrid">
     <div>
@@ -441,7 +448,7 @@ footer .brand{margin-bottom:14px;color:#fff}
       <div class="cta"><a class="btn gold" href="https://moaiyed-panel.infinityfreeapp.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg>ورود دانش‌آموزان</a><a class="btn out" href="https://www.instagram.com/reel/DhGe_fmh7QE/">دیدن ویدیوی معرفی</a></div>
       <p class="pnote">دسترسی به پنل بعد از ثبت‌نام در آکادمی فعال می‌شود.</p>
     </div>
-    <div class="dash" aria-label="پیش‌نمایش پنل دانش‌آموز">
+    <div class="dash" aria-label="پیش‌نمایش پنل دانش‌آموز"><span class="demo">نمای نمونه</span>
       <div class="side"><div class="me"><span class="av">ع</span><div><b>علی رضایی</b><br><small style="color:#ffffff99">دوازدهم تجربی</small></div></div><span class="on">داشبورد</span><span>برنامه هفتگی</span><span>گزارش کار</span><span>آزمون‌ها</span><span>پیام به مشاور</span></div>
       <div class="dmain">
         <div class="drow">
@@ -502,7 +509,7 @@ footer .brand{margin-bottom:14px;color:#fff}
       <div class="box">
         <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18v-5c0-4 2-6 6-7M14 18v-5c0-4 2-6 6-7"/><path d="M4 13h5v5H4zM14 13h5v5h-5z"/></svg>تجربه دانش‌آموزان</h3>
         <p>پیام‌هایی که دانش‌آموزان روز اعلام نتایج فرستادند. اطلاعات شخصی (کد ملی، عکس، کد کارنامه) محو شده است.</p>
-        <div class="shots"><button class="shot" data-src="reviews/gharghani.jpg" aria-label="پیام محمدحسین، آموزش الهیات، فرهنگیان تهران"><img src="reviews/gharghani.jpg" alt="پیام محمدحسین، آموزش الهیات، فرهنگیان تهران" loading="lazy"><small>محمدحسین، آموزش الهیات، فرهنگیان تهران</small></button><button class="shot" data-src="reviews/teymouri.jpg" aria-label="پیام پردیس، آموزش تربیت بدنی، فرهنگیان سنندج"><img src="reviews/teymouri.jpg" alt="پیام پردیس، آموزش تربیت بدنی، فرهنگیان سنندج" loading="lazy"><small>پردیس، آموزش تربیت بدنی، فرهنگیان سنندج</small></button><button class="shot" data-src="reviews/chalak.jpg" aria-label="پیام امید، مهندسی عمران، صنعتی سهند"><img src="reviews/chalak.jpg" alt="پیام امید، مهندسی عمران، صنعتی سهند" loading="lazy"><small>امید، مهندسی عمران، صنعتی سهند</small></button><button class="shot" data-src="reviews/abdolzadeh.jpg" aria-label="پیام رادین، مهندسی عمران تبریز"><img src="reviews/abdolzadeh.jpg" alt="پیام رادین، مهندسی عمران تبریز" loading="lazy"><small>رادین، مهندسی عمران تبریز</small></button><button class="shot" data-src="reviews/saboori.jpg" aria-label="پیام طاها، مهندسی کامپیوتر بابل"><img src="reviews/saboori.jpg" alt="پیام طاها، مهندسی کامپیوتر بابل" loading="lazy"><small>طاها، مهندسی کامپیوتر بابل</small></button></div>
+        <div class="shots"><button class="shot" data-src="reviews/gharghani.jpg" aria-label="پیام محمدحسین، آموزش الهیات، فرهنگیان تهران"><img src="reviews/gharghani.jpg" width="1080" height="2005" alt="پیام محمدحسین، آموزش الهیات، فرهنگیان تهران" loading="lazy"><small>محمدحسین، آموزش الهیات، فرهنگیان تهران</small></button><button class="shot" data-src="reviews/teymouri.jpg" aria-label="پیام پردیس، آموزش تربیت بدنی، فرهنگیان سنندج"><img src="reviews/teymouri.jpg" width="1080" height="2005" alt="پیام پردیس، آموزش تربیت بدنی، فرهنگیان سنندج" loading="lazy"><small>پردیس، آموزش تربیت بدنی، فرهنگیان سنندج</small></button><button class="shot" data-src="reviews/chalak.jpg" aria-label="پیام امید، مهندسی عمران، صنعتی سهند"><img src="reviews/chalak.jpg" width="1080" height="1499" alt="پیام امید، مهندسی عمران، صنعتی سهند" loading="lazy"><small>امید، مهندسی عمران، صنعتی سهند</small></button><button class="shot" data-src="reviews/abdolzadeh.jpg" aria-label="پیام رادین، مهندسی عمران تبریز"><img src="reviews/abdolzadeh.jpg" width="1080" height="2005" alt="پیام رادین، مهندسی عمران تبریز" loading="lazy"><small>رادین، مهندسی عمران تبریز</small></button><button class="shot" data-src="reviews/saboori.jpg" aria-label="پیام طاها، مهندسی کامپیوتر بابل"><img src="reviews/saboori.jpg" width="1080" height="897" alt="پیام طاها، مهندسی کامپیوتر بابل" loading="lazy"><small>طاها، مهندسی کامپیوتر بابل</small></button></div>
         <a class="qsend" href="https://t.me/moaiyed_poshtibani">تو هم تجربه‌ات را برای ما بفرست ←</a>
       </div>
     </div>
@@ -632,6 +639,6 @@ footer .brand{margin-bottom:14px;color:#fff}
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 <div class="lb" id="lb" role="dialog" aria-modal="true"><button aria-label="بستن">×</button><img alt=""></div>
-<script>(()=>{const lb=document.getElementById("lb"),im=lb.querySelector("img");document.querySelectorAll(".shot").forEach(b=>b.onclick=()=>{im.src=b.dataset.src;im.alt=b.getAttribute("aria-label");lb.classList.add("open")});lb.onclick=e=>{if(e.target!==im)lb.classList.remove("open")};addEventListener("keydown",e=>{if(e.key==="Escape")lb.classList.remove("open")})})()</script>
+<script>(()=>{const lb=document.getElementById("lb"),im=lb.querySelector("img");let last;const cl=()=>{if(!lb.classList.contains("open"))return;lb.classList.remove("open");last&&last.focus()};document.querySelectorAll(".shot").forEach(b=>b.onclick=()=>{last=b;im.src=b.dataset.src;im.alt=b.getAttribute("aria-label");lb.classList.add("open");lb.querySelector("button").focus()});lb.onclick=e=>{if(e.target!==im)cl()};addEventListener("keydown",e=>{if(e.key==="Escape")cl()})})()</script>
 </body>
 </html>
