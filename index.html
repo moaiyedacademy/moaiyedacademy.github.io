@@ -233,7 +233,8 @@ blockquote{margin:0;border-inline-start:4px solid var(--gold);background:var(--c
 .lb{position:fixed;inset:0;overscroll-behavior:contain;background:#0B2036E6;display:none;place-items:center;z-index:200;padding:20px}
 .lb.open{display:grid}.lb img{max-width:min(94vw,520px);max-height:90vh;border-radius:16px}
 .lb button{position:absolute;top:16px;left:16px;background:var(--gold);border:0;border-radius:50%;width:44px;height:44px;font-size:22px;font-weight:900;color:var(--navy);cursor:pointer}
-.aud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:-12px 0 30px}
+.audsec{padding-top:clamp(28px,4vw,48px)}
+.aud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 @media(max-width:860px){.aud{grid-template-columns:minmax(0,1fr)}}
 .aud div{background:var(--navy);color:#fff;border-radius:18px;padding:16px 18px;display:grid;gap:4px}
 .aud b{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:900;color:var(--gold)}
@@ -409,14 +410,19 @@ footer .brand{margin-bottom:14px;color:#fff}
   </ul>
 </div>
 
-<section class="sec" id="services">
+<section class="audsec">
   <div class="wrap">
-    <div class="head"><h2>خدمات آکادمی مؤید</h2><p>روی هر خدمت بزن تا توضیح کاملش را ببینی.</p></div>
     <div class="aud">
       <div><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/></svg>از پایه نهم تا کنکور</b><span>دهم، یازدهم، دوازدهم و پشت‌کنکوری</span></div>
       <div><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>هر سه رشته</b><span>تجربی، ریاضی و انسانی</span></div>
       <div><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>ویژه پایه نهم</b><span>برنامه همزمان برای درس‌های مدرسه و آزمون مدارس نمونه دولتی و تیزهوشان</span></div>
     </div>
+  </div>
+</section>
+
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="head"><h2>خدمات آکادمی مؤید</h2><p>روی هر خدمت بزن تا توضیح کاملش را ببینی.</p></div>
     <div class="svc" id="svc"></div>
   </div>
 </section>
